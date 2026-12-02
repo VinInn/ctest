@@ -95,7 +95,7 @@ struct R {
   int * operator()(SoA<T> & x, SoA<U> & y, int, int) {
 
   std::string dir{"/data/innocent/scout/"};
-  std::string files[3]= {"dumpC.out","dumpQ.out","dumpT.out"};
+  std::string files[4]= {"dumpPU.out","dumpC.out","dumpQ.out","dumpT.out"};
 
   int pad = 8;
   // count
@@ -111,10 +111,11 @@ struct R {
     while(!in.eof()) {
       ne++;
       in >> n;
-      // std::cout << file << ' ' << n << std::endl;
+      // std::cout << file << ' ' << ne << ' ' << n << std::endl;
       in.getline(dummy,16*1024); // bah
+      // if (0==n) { std::cout << '|' << dummy  << '|' << std::endl; continue;}
       assert(n>0);
-      auto np = pad*((n-1)/pad+1);  // pad to 32
+      auto np = pad*((n-1)/pad+1);  // pad to 8
       ntot +=np;
       for (int l=0; l<n; ++l)  { in.getline(dummy,16*1024); } // if (l==0) std::cout << dummy << std::endl; }
       // std::cout << dummy << std::endl;
